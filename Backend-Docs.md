@@ -23,6 +23,9 @@
 - socket.io
 - wink-pos-tagger
 
+## Structure
+![Backend Structure](https://user-images.githubusercontent.com/52823519/198863219-ed695d35-3777-40f3-9772-a7ce49857dc2.PNG)
+
 ## Database Diagram(draft)
 ![DB scheme draft](https://user-images.githubusercontent.com/52823519/198861187-d7a38db3-841c-4ece-b037-695e79e28025.PNG)
 
@@ -286,3 +289,6 @@
 | Required |  ReportId, Type, Content|
 | Return |Created comment DB(json)  |
 
+
+### Unused API
+![Unused API](https://user-images.githubusercontent.com/52823519/198862144-be91c5ee-9fa5-4743-ae0c-9406a988ad35.PNG)
