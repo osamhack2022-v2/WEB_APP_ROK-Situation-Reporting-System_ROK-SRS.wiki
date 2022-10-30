@@ -23,7 +23,8 @@
 - socket.io
 - wink-pos-tagger
 
-## Database Diagram
+## Database Diagram(draft)
+![DB scheme draft](https://user-images.githubusercontent.com/52823519/198861187-d7a38db3-841c-4ece-b037-695e79e28025.PNG)
 
 ## Directory 구조
 ```
@@ -121,7 +122,7 @@
 
  - ****GET** /api/user/unit?unit=**
 
-| 기능 | 부대 정보 검색  |
+| 기능 | 사용자 부대 정보 검색  |
 |--|--|
 | Access| Protected |
 | Required | URL Query String(unit) |
@@ -140,37 +141,37 @@
 
 
 ### **부대 API**
- - **GET** /api/unit/get
+ - **GET** /api/unit/get?search=
 
-| 기능 |  |
+| 기능 | 부대 검색 |
 |--|--|
-| Access|  |
-| Required |  |
+| Access|Protected |
+| Required | URL Query String(search)  |
 | Return |  |
 
  - **POST** /api/unit
 
-| 기능 |  |
+| 기능 | 새로운 부대 추가 |
 |--|--|
-| Access|  |
-| Required |  |
-| Return |  |
+| Access|Protected(Admin)  |
+| Required | Unitname, Unitslogan, Logo |
+| Return | _id, Unitname, Unitslogan, Logo, Members, unitAdmins |
 
  - **PUT** /api/unit/
 
-| 기능 |  |
+| 기능 | 부대 정보 수정 |
 |--|--|
-| Access|  |
-| Required |  |
-| Return |  |
+| Access|Protected(Admin)  |
+| Required | Unitname, Unitslogan |
+| Return | _id, Unitname, Unitslogan, Logo, Members, unitAdmins |
 
  - **put** /api/unit/logo
 
-| 기능 |  |
+| 기능 |부대 로고 수정  |
 |--|--|
-| Access|  |
-| Required |  |
-| Return |  |
+| Access|Protected(Admin)  |
+| Required | Logo |
+| Return | _id, Unitname, Unitslogan, Logo, Members, unitAdmins |
 
 
 
@@ -178,27 +179,27 @@
 ### **보고카드 API**
  - **GET** /api/report?sender=?receiver=
 
-| 기능 |  |
+| 기능 | 보고카드 조회 |
 |--|--|
-| Access|  |
-| Required |  |
-| Return |  |
+| Access| Protected |
+| Required | URL Query String(search, receiver) |
+| Return | Matched report DB(json)  |
 
  - **POST** /api/report
 
-| 기능 |  |
+| 기능 | 보고카드 생성 |
 |--|--|
-| Access|  |
-| Required |  |
-| Return |  |
+| Access| Protected |
+| Required | Type, ReportingSystem, Invited, Content, Title |
+| Return | Created report DB(json) |
 
  - **PUT** /api/report
 
-| 기능 |  |
+| 기능 |  보고카드 상태 변경|
 |--|--|
-| Access|  |
-| Required |  |
-| Return |  |
+| Access| Protected |
+| Required | reportId |
+| Return |Resolved report DB(json)  |
 
 
 
@@ -206,35 +207,35 @@
 ### **보고체계 API**
  - **POST** /api/reportsys
 
-| 기능 |  |
+| 기능 |보고체계 생성  |
 |--|--|
-| Access|  |
-| Required |  |
-| Return |  |
+| Access|Protected(Admin)  |
+| Required | Title, List |
+| Return |  _id, Title, List, Unit|
 
- - **POST** /api/reportsys
+ - **PUT** /api/reportsys
 
-| 기능 |  |
+| 기능 |보고체계 수정  |
 |--|--|
-| Access|  |
-| Required |  |
-| Return |  |
+| Access|Protected(Admin)  |
+| Required |_id, Title, List  |
+| Return |_id, Title, List, Unit  |
 
  - **DELETE** /api/reportsys
 
-| 기능 |  |
+| 기능 | 보고체계 삭제 |
 |--|--|
-| Access|  |
-| Required |  |
-| Return |  |
+| Access| Protected(Admin) |
+| Required | _id |
+| Return | 200 or 400 status |
 
  - **GET** /api/reportsys?search=
 
-| 기능 |  |
+| 기능 | 보고체계 조회 |
 |--|--|
-| Access |  |
-| Required |  |
-| Return |  |
+| Access | Protected |
+| Required | URL Query String(search) |
+| Return | Matched reportsys DB(json) |
 
 
 
@@ -243,35 +244,35 @@
 
  - **GET** /api/chart
 
-| 기능 |  |
+| 기능 | 조직도 정보 조회 |
 |--|--|
-| Access|  |
-| Required |  |
-| Return |  |
+| Access|Protected  |
+| Required | - |
+| Return | Avatar, Name, Rank, Unit |
 
  - **POST** /api/chart/add
 
-| 기능 |  |
+| 기능 | 조직도 생성 |
 |--|--|
-| Access|  |
-| Required |  |
-| Return |  |
+| Access| Protected(Admin) |
+| Required | Name, Rank, Unit |
+| Return |_id, Avatar, Name, Rank, Unit, Position, DoDID, Number, MilNumber, Email, Parent  |
 
  - **POST** /api/chart/edit
 
-| 기능 |  |
+| 기능 | 조직도 수정 |
 |--|--|
-| Access|  |
-| Required |  |
-| Return |  |
+| Access| Protected(Admin) |
+| Required |_id, Name, Rank, Unit |
+| Return | Avatar, Name, Rank, Position, DoDID, Number, MilNumber, Email, Parent, Unit |
 
  - **POST** /api/chart/delete
 
-| 기능 |  |
+| 기능 | 조직도 삭제 |
 |--|--|
-| Access|  |
-| Required |  |
-| Return |  |
+| Access| Protected(Admin) |
+| Required | _id |
+| Return | 200 of 400 status  |
 
 
 
@@ -279,9 +280,9 @@
 ### **댓글 API**
  - **POST** /api/comment
 
-| 기능 |  |
+| 기능 | 댓글 생성 |
 |--|--|
-| Access|  |
-| Required |  |
-| Return |  |
+| Access| Protected |
+| Required |  ReportId, Type, Content|
+| Return |Created comment DB(json)  |
 
