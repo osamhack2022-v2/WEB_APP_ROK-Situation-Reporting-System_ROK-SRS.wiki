@@ -3,11 +3,11 @@
 
 ## Stacks(open source)
 
-<img src="https://img.shields.io/badge/Heroku-430098?style=for-the-badge&logo=Heroku&logoColor=white">
-
 <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=JavaScript&logoColor=white">
 <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=Express&logoColor=white">
 <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=MongoDB&logoColor=white">
+
+<img src="https://img.shields.io/badge/Heroku-430098?style=for-the-badge&logo=Heroku&logoColor=white">
 
 - mongoose
 - jsonwebtoken
@@ -70,70 +70,70 @@
 ## API
 
 ### **사용자 API**
- - **POST** /api/user/add
+ - ****POST** /api/user/add**
 
 | 기능 | 사용자 추가 |
 |--|--|
 | Access| Protected(Admin)  |
-| Required |  |
-| Return |  |
+| Required | Rank, Name, DoDID, Type
+| Return |_id, Name, Rank, DoDID, Type, Invcode, Unit |
  
- - **POST** /api/user/register
+ - ****POST** /api/user/register**
  
 | 기능 | 회원가입(추가된 사용자)  |
 |--|--|
 | Access| Public  |
-| Required |  |
-| Return |  |
+| Required | password, DoDID, Invcode |
+| Return |  _id, DoDID, Type, pic, token |
 
- - **POST** /api/user/login
+ - ****POST** /api/user/login**
 
 | 기능 | 사용자 로그인 |
 |--|--|
 | Access|Public    |
-| Required |  |
-| Return |  |
+| Required | DoDID, password |
+| Return | _id, Name, Rank, DoDID, email, Role, number, milNumber, Type, pic, Unit, token |
 
- - **PUT** /api/user
+ - ****PUT** /api/user**
 
-| 기능 |  |
+| 기능 | 사용자 정보 수정 |
 |--|--|
 | Access|Protected  |
-| Required |  |
-| Return |  |
+| Required | Rank, Name, email, milNumber, number|
+| Return |_id, Name, Rank, DoDID, email, Role, number, milNumber, pic  |
 
- - **PUT** /api/user/updateweb
+ - ****PUT** /api/user/updateweb**
 
-| 기능 |  |
+| 기능 |사용자 정보 수정(WEB)  |
 |--|--|
 | Access|  Protected|
-| Required |  |
-| Return |  |
+| Required |DID, Rank, Role  |
+| Return |_id, Name, Rank, DoDID, email, Role, number, milNumber, pic  |
 
 
- - **PUT** /api/user/pic
+ - ****PUT** /api/user/pic**
 
-| 기능 |  |
+| 기능 | 유저 사진 수정  |
 |--|--|
 | Access| Protected |
-| Required |  |
-| Return |  |
+| Required | pic |
+| Return |  _id, Name, Rank, DoDID, email, Type, number, milNumber, pic |
 
- - **GET** /api/user/unit?unit=
+ - ****GET** /api/user/unit?unit=**
 
-| 기능 |  |
+| 기능 | 부대 정보 검색  |
 |--|--|
 | Access| Protected |
-| Required |  |
-| Return |  |
+| Required | URL Query String(unit) |
+| Return | Matched unit DB(json)  |
 
- - **GET** /api/user?search=?index=
+ - ****GET** /api/user?search=?index=**
 
-| 기능 |  |
+| 기능 | 사용자 정보 검색  |
 |--|--|
 | Access|  Protected|
-| Required |  |
-| Return |  |
+| Required | URL Query String(search or index) |
+| Return | Matched users DB(json) |
 
 
 
@@ -284,5 +284,4 @@
 | Access|  |
 | Required |  |
 | Return |  |
-
 
